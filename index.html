@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nim Deeki Sherpa Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header>
+    <h1>Personal Portfolio - Nim Deeki Sherpa</h1>
+    <nav>
+        <a href="#about">ABOUT</a>
+        <a href="#skills">SKILLS</a>
+        <a href="#gallery">GALLERY</a>
+        <a href="#contact">CONTACT</a>
+    </nav>
+    <button id="themeBtn" onclick="toggleDarkMode()">Dark Mode</button>
+</header>
+
+<!-- GREETING -->
+<h2 id="greeting"></h2>
+
+<main>
+
+<!-- ABOUT SECTION -->
+<section id="about">
+    <h1>About Me</h1>
+    <button id="aboutBtn" onclick="toggleAbout()">Hide About Me</button>
+    <div id="aboutContent">
+        <img src="images/images-nim.jpeg" alt="Nim Deeki Sherpa">
+        <p id="aboutText">
+            Hi! I'm Nim Deeki Sherpa, a passionate Computer Science student at NIT Sikkim 
+            with a love for building things on the web. Currently in my pre-final year, I'm 
+            diving deep into Data Structures, Algorithms, and Full Stack Development with the 
+            MERN stack. Beyond academics, I'm actively involved in sports and believe discipline 
+            on the field translates directly to discipline in code. I'm always chasing the next 
+            challenge — whether it's a tough DSA problem or a new technology to explore. 
+            Let's connect and build something great!
+        </p>
+    </div>
+</section>
+
+<!-- SKILLS SECTION - Interactive Feature 1 -->
+<section id="skills">
+    <h2>My Skills</h2>
+    <ul id="skills-list">
+        <li>C <button class="remove-skill" onclick="removeSkill(this)">x</button></li>
+        <li>Python <button class="remove-skill" onclick="removeSkill(this)">x</button></li>
+        <li>Web Development <button class="remove-skill" onclick="removeSkill(this)">x</button></li>
+        <li>MERN Stack <button class="remove-skill" onclick="removeSkill(this)">x</button></li>
+        <li>SQL <button class="remove-skill" onclick="removeSkill(this)">x</button></li>
+    </ul>
+    <div class="skill-input-row">
+        <input type="text" id="skill-input" placeholder="Add a new skill...">
+        <button id="addSkillBtn" onclick="addSkill()">+ Add Skill</button>
+    </div>
+    <p id="skill-msg"></p>
+</section>
+
+<!-- GALLERY SECTION - Interactive Feature 2 -->
+<section id="gallery">
+    <h2>Project Gallery</h2>
+    <p>Click any image to view it full size.</p>
+    <div class="gallery-grid">
+        <img src="images/Project1.png" alt="Project 1"
+             onclick="openGallery(this.src, 'Project 1 - HTML Portfolio')">
+        <img src="images/Project2.png" alt="Project 2"
+             onclick="openGallery(this.src, 'Project 2 - CSS Styling')">
+        <img src="images/Project3.png" alt="Project 3"
+             onclick="openGallery(this.src, 'Project 3 - JavaScript')">
+    </div>
+</section>
+
+<!-- LIGHTBOX - hidden by default -->
+<div id="gallery-overlay" onclick="handleOverlayClick(event)">
+    <button id="gallery-close" onclick="closeGallery()">X</button>
+    <img id="gallery-big-img" src="" alt="Full size image">
+    <p id="gallery-caption"></p>
+</div>
+
+<!-- CONTACT SECTION - Interactive Feature 3 -->
+<section id="contact">
+    <h3>Contact Me</h3>
+    <form id="contactForm" onsubmit="validateForm(event)">
+
+        <label for="name">Your Name:</label>
+        <input type="text" id="name" name="name" placeholder="Enter your name">
+        <p class="field-error" id="name-error"></p>
+
+        <label for="email">Your Email:</label>
+        <input type="email" id="email" name="email" placeholder="Enter your email">
+        <p class="field-error" id="email-error"></p>
+
+        <label for="message">Your Message:</label>
+        <textarea id="message" name="message" rows="5"
+                  placeholder="Write at least 10 characters..."></textarea>
+        <p>Characters typed: <span id="counter">0</span></p>
+        <p class="field-error" id="message-error"></p>
+
+        <button type="submit">Send Message</button>
+        <p id="error"></p>
+        <p id="success"></p>
+
+    </form>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+    <h3>Connect With Me</h3>
+    <a href="https://github.com/nimdeeki" target="_blank">GitHub</a>
+    <a href="https://www.linkedin.com/in/nim-deeki-sherpa-b226b9329" target="_blank">LinkedIn</a>
+    <p>2026 Nim Deeki Sherpa</p>
+    <button id="welcomeBtn" onclick="handleWelcome()">CLICK ME!</button>
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>
